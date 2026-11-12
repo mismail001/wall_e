@@ -1,0 +1,94 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-11-07 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "turn",
+  "user",
+  "tool",
+  "doctype_used",
+  "record_name",
+  "args_hash",
+  "outcome",
+  "duration_ms",
+  "result_chars"
+ ],
+ "fields": [
+  {
+   "fieldname": "turn",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Turn"
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "User",
+   "options": "User"
+  },
+  {
+   "fieldname": "tool",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tool"
+  },
+  {
+   "fieldname": "doctype_used",
+   "fieldtype": "Data",
+   "label": "DocType or Report"
+  },
+  {
+   "fieldname": "record_name",
+   "fieldtype": "Data",
+   "label": "Record Name"
+  },
+  {
+   "fieldname": "args_hash",
+   "fieldtype": "Data",
+   "label": "Args Hash"
+  },
+  {
+   "fieldname": "outcome",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Outcome",
+   "options": "ok\ndenied\ninvalid\nerror\nparked"
+  },
+  {
+   "fieldname": "duration_ms",
+   "fieldtype": "Int",
+   "label": "Duration (ms)"
+  },
+  {
+   "fieldname": "result_chars",
+   "fieldtype": "Int",
+   "label": "Result Chars"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-07 00:00:00",
+ "modified_by": "Administrator",
+ "module": "WALL-E",
+ "name": "WALL-E Tool Log",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

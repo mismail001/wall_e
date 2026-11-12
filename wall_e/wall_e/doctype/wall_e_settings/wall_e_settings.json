@@ -1,0 +1,201 @@
+{
+ "actions": [],
+ "creation": "2026-11-07 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "write_mode",
+  "allow_submit",
+  "submit_doctypes",
+  "assistant_section",
+  "allow_web_search",
+  "allow_messages",
+  "column_break_assistant",
+  "alerts_enabled",
+  "max_watches_per_user",
+  "model_section",
+  "api_key",
+  "model",
+  "effort",
+  "limits_section",
+  "max_iterations",
+  "max_tool_result_chars",
+  "max_concurrent_turns",
+  "monthly_token_cap_per_user",
+  "action_expiry_hours",
+  "scope_section",
+  "blocked_modules",
+  "blocked_doctypes"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "description": "Master switch. Takes effect on the next call.",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "default": "Off",
+   "description": "Every write needs the user to click Confirm on a card. Submittable drafts only: WALL-E can prepare drafts of documents such as Sales Orders. All records: it can also prepare changes to documents with no draft stage, such as Customers, which go live on Confirm.",
+   "fieldname": "write_mode",
+   "fieldtype": "Select",
+   "label": "Write Mode",
+   "options": "Off\nSubmittable drafts only\nAll records"
+  },
+  {
+   "fieldname": "allow_submit",
+   "fieldtype": "Check",
+   "default": "0",
+   "label": "Allow submitting documents",
+   "description": "WALL-E may prepare a card to submit a draft of the DocTypes listed below. Nothing is submitted until the user clicks Confirm, and Frappe's submit permission still applies. Cancelling and deleting are never possible."
+  },
+  {
+   "fieldname": "submit_doctypes",
+   "fieldtype": "Small Text",
+   "label": "DocTypes WALL-E May Submit",
+   "default": "Purchase Invoice\nSales Invoice",
+   "depends_on": "allow_submit",
+   "description": "One DocType per line."
+  },
+  {
+   "fieldname": "assistant_section",
+   "fieldtype": "Section Break",
+   "label": "Assistant features"
+  },
+  {
+   "fieldname": "allow_web_search",
+   "fieldtype": "Check",
+   "label": "Allow web search",
+   "default": "0",
+   "description": "New chats may search the internet. Billed per search by Anthropic. Existing chats keep the setting they started with."
+  },
+  {
+   "fieldname": "allow_messages",
+   "fieldtype": "Check",
+   "label": "Allow sending messages",
+   "default": "1",
+   "description": "WALL-E may prepare in-app notifications and emails. Each one is sent only after the user clicks Confirm."
+  },
+  {
+   "fieldname": "column_break_assistant",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "alerts_enabled",
+   "fieldtype": "Check",
+   "label": "Allow alerts",
+   "default": "1",
+   "description": "Users can ask WALL-E to check something on a schedule. Each check uses tokens."
+  },
+  {
+   "fieldname": "max_watches_per_user",
+   "fieldtype": "Int",
+   "label": "Alerts per user",
+   "default": "5"
+  },
+  {
+   "fieldname": "model_section",
+   "fieldtype": "Section Break",
+   "label": "Model"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "Anthropic API Key"
+  },
+  {
+   "default": "claude-sonnet-5-5",
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Model"
+  },
+  {
+   "default": "medium",
+   "fieldname": "effort",
+   "fieldtype": "Select",
+   "label": "Effort",
+   "options": "low\nmedium\nhigh\nxhigh\nmax"
+  },
+  {
+   "fieldname": "limits_section",
+   "fieldtype": "Section Break",
+   "label": "Limits"
+  },
+  {
+   "default": "15",
+   "fieldname": "max_iterations",
+   "fieldtype": "Int",
+   "label": "Max Model Calls per Message"
+  },
+  {
+   "default": "35000",
+   "fieldname": "max_tool_result_chars",
+   "fieldtype": "Int",
+   "label": "Max Tool Result Characters"
+  },
+  {
+   "default": "4",
+   "description": "Each running request holds one long-queue worker. Keep this at or below your worker count.",
+   "fieldname": "max_concurrent_turns",
+   "fieldtype": "Int",
+   "label": "Max Concurrent Requests"
+  },
+  {
+   "default": "2000000",
+   "description": "Input, cache write and output tokens per user per month. 0 means no cap.",
+   "fieldname": "monthly_token_cap_per_user",
+   "fieldtype": "Int",
+   "label": "Monthly Token Cap Per User"
+  },
+  {
+   "default": "24",
+   "fieldname": "action_expiry_hours",
+   "fieldtype": "Int",
+   "label": "Card Expiry (Hours)"
+  },
+  {
+   "description": "WALL-E discovers every installed app automatically and enforces each user's permissions. Business data it reads is sent to the model provider, so block anything that must not leave this server, such as payroll.",
+   "fieldname": "scope_section",
+   "fieldtype": "Section Break",
+   "label": "Data Scope"
+  },
+  {
+   "fieldname": "blocked_modules",
+   "fieldtype": "Table",
+   "label": "Blocked Modules",
+   "options": "WALL-E Blocked Module"
+  },
+  {
+   "fieldname": "blocked_doctypes",
+   "fieldtype": "Table",
+   "label": "Blocked DocTypes",
+   "options": "WALL-E Blocked DocType"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-09 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "WALL-E",
+ "name": "WALL-E Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 0,
+   "print": 0,
+   "read": 1,
+   "role": "System Manager",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}
