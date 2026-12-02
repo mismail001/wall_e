@@ -1,0 +1,119 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-11-07 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "user",
+  "prompt_version",
+  "last_seq",
+  "active_turn",
+  "last_activity",
+  "context_tokens",
+  "web_search",
+  "watch",
+  "provider",
+  "model"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title"
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "prompt_version",
+   "fieldtype": "Data",
+   "label": "Prompt Version",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "last_seq",
+   "fieldtype": "Int",
+   "label": "Last Seq",
+   "read_only": 1
+  },
+  {
+   "fieldname": "active_turn",
+   "fieldtype": "Data",
+   "label": "Active Turn",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_activity",
+   "fieldtype": "Datetime",
+   "label": "Last Activity",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "context_tokens",
+   "fieldtype": "Int",
+   "label": "Context Tokens",
+   "read_only": 1
+  },
+  {
+   "fieldname": "web_search",
+   "fieldtype": "Check",
+   "label": "Web Search",
+   "default": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "watch",
+   "fieldtype": "Data",
+   "label": "Alert",
+   "read_only": 1
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Data",
+   "label": "Provider",
+   "read_only": 1,
+   "description": "Empty means the default in EVA Settings."
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Model",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-02 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "EVA",
+ "name": "EVA Conversation",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 0,
+   "if_owner": 0,
+   "print": 0,
+   "read": 1,
+   "role": "EVA User",
+   "share": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 0
+}

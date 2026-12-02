@@ -1,0 +1,282 @@
+.eva { display: flex; height: calc(100vh - 150px); min-height: 420px; border: 1px solid var(--border-color); border-radius: var(--border-radius-lg, 10px); background: var(--card-bg, var(--fg-color)); overflow: hidden; }
+.eva-side { width: 240px; flex: none; border-inline-end: 1px solid var(--border-color); display: flex; flex-direction: column; }
+.eva-side-head { padding: 10px; }
+.eva-side-head .btn { width: 100%; }
+.eva-list { overflow-y: auto; flex: 1; padding: 0 6px 8px; }
+.eva-conv { display: flex; align-items: center; gap: 4px; padding: 7px 8px; border-radius: 6px; cursor: pointer; color: var(--text-color); }
+.eva-conv:hover { background: var(--bg-light-gray, var(--subtle-fg)); }
+.eva-conv.active { background: var(--bg-gray, var(--control-bg)); font-weight: 500; }
+.eva-conv-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eva-conv-del { opacity: 0; border: 0; background: none; color: var(--text-muted); cursor: pointer; padding: 0 4px; }
+.eva-conv:hover .eva-conv-del, .eva-conv-del:focus { opacity: 1; }
+.eva-usage { padding: 8px 12px; font-size: var(--text-xs, 11px); color: var(--text-muted); border-top: 1px solid var(--border-color); }
+/* min-height: 0 lets the conversation scroll instead of pushing the text box out of view. */
+.eva-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.eva-stream { flex: 1; min-height: 0; overflow-y: auto; padding: 18px; }
+.eva-empty { max-width: 560px; margin: 12vh auto 0; text-align: center; color: var(--text-muted); }
+.eva-empty h4 { color: var(--text-color); }
+.eva-msg { max-width: 860px; margin: 0 auto 14px; }
+.eva-msg.user .eva-bubble { margin-inline-start: auto; width: fit-content; max-width: 85%; background: var(--bg-gray, var(--control-bg)); border-radius: 10px; padding: 8px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.eva-msg.assistant .eva-bubble { overflow-wrap: anywhere; line-height: 1.55; }
+.eva-bubble p { margin: 0 0 8px; }
+.eva-bubble ul, .eva-bubble ol { margin: 0 0 8px; padding-inline-start: 22px; }
+.eva-bubble h1, .eva-bubble h2, .eva-bubble h3 { font-size: 1.05em; font-weight: 600; margin: 10px 0 6px; }
+.eva-bubble pre { background: var(--control-bg); padding: 8px 10px; border-radius: 6px; overflow-x: auto; }
+.eva-bubble code { background: var(--control-bg); padding: 1px 4px; border-radius: 4px; }
+.eva-bubble pre code { padding: 0; background: none; }
+.eva-tablewrap { overflow-x: auto; margin-bottom: 8px; }
+.eva-bubble table { border-collapse: collapse; font-size: 0.95em; }
+.eva-bubble th, .eva-bubble td { border: 1px solid var(--border-color); padding: 4px 8px; text-align: start; vertical-align: top; }
+.eva-bubble th { background: var(--control-bg); font-weight: 600; }
+.eva-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.eva-chip { font-size: var(--text-xs, 11px); color: var(--text-muted); background: var(--control-bg); padding: 2px 8px; border-radius: 10px; }
+.eva-chip.bad { color: var(--red-600, #c0392b); }
+.eva-status { max-width: 860px; margin: 0 auto 10px; color: var(--text-muted); font-size: var(--text-sm, 12px); }
+.eva-error { max-width: 860px; margin: 0 auto 12px; color: var(--red-600, #c0392b); }
+.eva-card { max-width: 860px; margin: 0 auto 14px; border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 14px; background: var(--fg-color); }
+.eva-card-title { font-weight: 600; margin-bottom: 6px; }
+.eva-card-warn { color: var(--orange-600, #b9770e); font-size: var(--text-sm, 12px); margin-bottom: 8px; }
+.eva-card table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: var(--text-sm, 12px); }
+.eva-card th, .eva-card td { border: 1px solid var(--border-color); padding: 4px 7px; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.eva-card th { background: var(--control-bg); font-weight: 500; }
+.eva-card-note { font-size: var(--text-sm, 12px); color: var(--text-muted); margin-bottom: 10px; white-space: pre-wrap; }
+.eva-card-actions { display: flex; gap: 8px; align-items: center; }
+.eva-composer { border-top: 1px solid var(--border-color); padding: 10px 14px; }
+.eva-composer-inner { display: flex; gap: 8px; max-width: 860px; margin: 0 auto; align-items: flex-end; }
+textarea.form-control.eva-input { flex: 1; resize: none; height: auto; min-height: 34px; max-height: 180px; }
+/* On a narrow phone the hint would wrap and show a scrollbar in an empty box. */
+textarea.form-control.eva-input::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eva-composer-inner > .btn { height: 34px; flex: none; }
+.eva-disclaimer { max-width: 860px; margin: 5px auto 0; font-size: var(--text-xs, 11px); color: var(--text-muted); }
+.eva-composer-foot { display: flex; align-items: center; gap: 8px; max-width: 860px; margin: 5px auto 0; }
+.eva-composer-foot .eva-disclaimer { margin: 0; flex: 1; min-width: 0; }
+.eva-model { flex: none; max-width: 45%; height: 24px; padding: 0 22px 0 8px; border: 1px solid var(--border-color); border-radius: 6px; background-color: var(--control-bg); color: var(--text-color); font-size: var(--text-xs, 11px); text-overflow: ellipsis; cursor: pointer; }
+.eva-model[hidden] { display: none; }
+.eva-model:disabled { opacity: 0.6; cursor: not-allowed; }
+.eva-setup { max-width: 620px; margin: 40px auto; padding: 18px; }
+.eva-setup li { margin-bottom: 6px; }
+.eva-bubble a { color: var(--blue-600, #2563eb); text-decoration: underline; }
+.eva-mic, .eva-voice, .eva-attach { flex: none; padding-inline: 8px; }
+.eva-mic, .eva-voice, .eva-attach { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; }
+.eva-mic.listening { color: #fff; background: var(--red-600, #c0392b); border-color: var(--red-600, #c0392b); animation: eva-pulse 1.4s ease-in-out infinite; }
+.eva-composer .btn.eva-voice.active { color: #fff; background: var(--green-600, #2e7d32); border-color: var(--green-600, #2e7d32); }
+[dir="rtl"] .eva-voice svg { transform: scaleX(-1); }
+.eva-mic.transcribing { animation: eva-pulse 0.9s ease-in-out infinite; }
+@keyframes eva-pulse { 50% { opacity: 0.65; } }
+.eva-launcher { position: fixed; inset-inline-end: 20px; bottom: 20px; z-index: 1030; width: 60px; height: 60px; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25)); transition: transform 0.12s ease; }
+.eva-launcher:hover { transform: translateY(-2px); }
+.eva-launcher:focus-visible { outline: 3px solid var(--blue-500, #2563eb); outline-offset: 2px; }
+.ebot { display: block; width: 100%; height: 100%; overflow: visible; }
+/* In Arabic the button sits in the left corner, so the robot is mirrored to keep facing the page. */
+[dir="rtl"] .eva-launcher .ebot { transform: scaleX(-1); }
+.ebot * { transform-box: fill-box; }
+.ebot-body, .ebot-shell, .ebot-arm, .ebot-ear, .ebot-stalk, .ebot-light, .ebot-chest { stroke: #134e4a; stroke-width: 2; stroke-linejoin: round; }
+.ebot-arm { fill: #2dd4bf; stroke-width: 1.8; }
+.ebot-arm-r { transform-origin: -60% 50%; }
+.ebot-arm-l { transform-origin: 160% 50%; }
+.ebot-ear { fill: #fbbf24; stroke-width: 1.6; }
+.ebot-belly { fill: #ccfbf1; opacity: 0.32; }
+.ebot-chest, .ebot-light { fill: #fbbf24; }
+.ebot-chest { stroke-width: 1.4; }
+.ebot-light { stroke-width: 1.2; transform-origin: center; }
+.ebot-stalk { stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.ebot-shine { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; opacity: 0.55; }
+.ebot-visor { fill: #0b2530; }
+.ebot-cheek { fill: #fb7185; opacity: 0.6; }
+.ebot-eyes { transform-origin: center; transition: transform 0.18s ease; }
+.ebot-eye { fill: #ecfeff; }
+.ebot-iris { fill: #0d9488; }
+.ebot-pupil { fill: #042f2e; }
+.ebot-glint { fill: #fff; }
+.ebot-pupils { transform-origin: center; transition: transform 0.18s ease; }
+.ebot-lid { fill: #0b2530; transform-origin: 50% 0; transform: scaleY(0.24); transition: transform 0.18s ease; }
+.ebot-brow { fill: none; stroke: #99f6e4; stroke-width: 1.8; stroke-linecap: round; transform-origin: center; transition: transform 0.18s ease; }
+.ebot-smile { fill: none; stroke: #5eead4; stroke-width: 2.4; stroke-linecap: round; display: none; }
+.ebot-shadow { fill: #134e4a; opacity: 0.3; transform-origin: center; }
+.ebot-head { transform-origin: 50% 100%; transition: transform 0.2s ease; }
+.ebot-wave { fill: none; stroke: #14b8a6; stroke-width: 2; stroke-linecap: round; opacity: 0; }
+[data-mood="idle"] .ebot-all { animation: ebot-bob 2.6s ease-in-out infinite; }
+[data-mood="idle"] .ebot-shadow { animation: ebot-shadow 2.6s ease-in-out infinite; }
+[data-mood="idle"] .ebot-lid { animation: ebot-blink 4.2s linear infinite; }
+[data-mood="idle"] .ebot-pupils { animation: ebot-glance 8s ease-in-out infinite; }
+[data-mood="idle"] .ebot-brow-r { animation: ebot-quirk 8s ease-in-out infinite; }
+[data-mood="idle"] .ebot-light { animation: ebot-glow 1.6s ease-in-out infinite; }
+[data-mood="idle"] .ebot-arm-r { animation: ebot-greet 4.2s ease-in-out infinite; }
+.eva-launcher[data-mood="idle"]:hover .ebot-head { transform: rotate(-8deg); }
+.eva-launcher[data-mood="idle"]:hover .ebot-pupils { animation: none; transform: translate(-1.5px, -1.5px); }
+.eva-launcher[data-mood="idle"]:hover .ebot-brow { transform: translateY(-1px); }
+[data-mood="working"] .ebot-all { animation: ebot-bob 0.9s ease-in-out infinite; }
+[data-mood="working"] .ebot-shadow { animation: ebot-shadow 0.9s ease-in-out infinite; }
+[data-mood="working"] .ebot-pupils { animation: ebot-look 1.4s ease-in-out infinite; }
+[data-mood="working"] .ebot-lid-l { transform: scaleY(0.4); }
+[data-mood="working"] .ebot-lid-r { transform: scaleY(0.32); }
+[data-mood="working"] .ebot-brow-l { transform: translateY(1.2px) rotate(8deg); }
+[data-mood="working"] .ebot-brow-r { transform: translateY(0.4px) rotate(-8deg); }
+[data-mood="working"] .ebot-light { animation: ebot-glow 0.5s linear infinite; }
+[data-mood="listening"] .ebot-head { transform: rotate(-9deg); }
+[data-mood="listening"] .ebot-eyes { transform: scale(1.12); }
+[data-mood="listening"] .ebot-pupils { transform: scale(0.82) translateY(-0.5px); }
+[data-mood="listening"] .ebot-lid { transform: scaleY(0.12); }
+[data-mood="listening"] .ebot-brow-l { transform: translateY(-1.2px) rotate(-10deg); }
+[data-mood="listening"] .ebot-brow-r { transform: translateY(-1.2px) rotate(10deg); }
+[data-mood="listening"] .ebot-light, [data-mood="listening"] .ebot-ear { fill: #fde68a; }
+[data-mood="listening"] .ebot-wave-1 { animation: ebot-wave 1.1s ease-out infinite; }
+[data-mood="listening"] .ebot-wave-2 { animation: ebot-wave 1.1s ease-out 0.25s infinite; }
+[data-mood="happy"] .ebot-eyes, [data-mood="happy"] .ebot-lid { display: none; }
+[data-mood="happy"] .ebot-smile { display: inline; }
+[data-mood="happy"] .ebot-cheek { opacity: 0.95; }
+[data-mood="happy"] .ebot-brow { transform: translateY(-0.6px); }
+[data-mood="happy"] .ebot-head { animation: ebot-nod 0.75s ease-in-out infinite; }
+[data-mood="happy"] .ebot-arm-r { transform: rotate(-22deg); }
+[data-mood="happy"] .ebot-arm-l { transform: rotate(22deg); }
+[data-mood="sad"] .ebot-head { transform: translateY(2px) rotate(7deg); }
+[data-mood="sad"] .ebot-lid-l { transform: rotate(-16deg) scaleY(0.5); }
+[data-mood="sad"] .ebot-lid-r { transform: rotate(16deg) scaleY(0.5); }
+[data-mood="sad"] .ebot-brow-l { transform: translateY(1.5px) rotate(-22deg); }
+[data-mood="sad"] .ebot-brow-r { transform: translateY(1.5px) rotate(22deg); }
+[data-mood="sad"] .ebot-pupils { transform: translateY(1.8px); }
+[data-mood="sad"] .ebot-eye { fill: #cbd5e1; }
+[data-mood="sad"] .ebot-cheek { opacity: 0; }
+[data-mood="sad"] .ebot-chest, [data-mood="sad"] .ebot-light, [data-mood="sad"] .ebot-ear { fill: #94a3b8; }
+[data-mood="sad"] .ebot-arm-r { transform: rotate(30deg); }
+[data-mood="sad"] .ebot-arm-l { transform: rotate(-30deg); }
+@keyframes ebot-bob { 50% { transform: translateY(-3px); } }
+@keyframes ebot-shadow { 50% { transform: scaleX(0.72); opacity: 0.18; } }
+@keyframes ebot-blink { 0%, 91%, 100% { transform: scaleY(0.24); } 95% { transform: scaleY(1); } }
+@keyframes ebot-glance { 0%, 38%, 100% { transform: translate(0, 0); } 44%, 56% { transform: translate(-2.2px, 0.3px); } 62%, 74% { transform: translate(2.2px, -0.4px); } 80% { transform: translate(0, 0); } }
+@keyframes ebot-quirk { 0%, 58%, 80%, 100% { transform: translateY(0); } 64%, 74% { transform: translateY(-1.3px) rotate(8deg); } }
+@keyframes ebot-glow { 50% { fill: #fff3c4; transform: scale(1.15) rotate(45deg); } }
+@keyframes ebot-greet { 0%, 58%, 100% { transform: rotate(0); } 66%, 82% { transform: rotate(-24deg); } 74% { transform: rotate(-8deg); } }
+@keyframes ebot-look { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2.3px); } 75% { transform: translateX(2.3px); } }
+@keyframes ebot-wave { 0% { opacity: 0.9; } 100% { opacity: 0; } }
+@keyframes ebot-nod { 50% { transform: translateY(2.5px) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) {
+	.ebot * { animation: none !important; transition: none !important; }
+	[data-mood="listening"] .ebot-wave { opacity: 0.9; }
+}
+.eva-panel { display: none; position: fixed; inset-inline-end: 20px; bottom: 92px; z-index: 1030; width: 460px; height: min(640px, calc(100vh - 158px)); flex-direction: column; overflow: hidden; border: 1px solid var(--border-color); border-radius: 12px; background: var(--card-bg, var(--fg-color)); color: var(--text-color); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.28); }
+.eva-panel.open { display: flex; }
+.eva-panel-head { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--border-color); }
+.eva-panel-head img { width: 28px; height: 28px; border-radius: 7px; }
+.eva-panel-gap { flex: 1; }
+.eva-panel-body { flex: 1; min-height: 0; }
+.eva-panel .eva-root { height: 100%; }
+.eva-panel .eva { height: 100%; min-height: 0; border: 0; border-radius: 0; }
+.eva-panel .eva-side { display: none; }
+.eva-panel .eva-stream { padding: 12px; }
+.eva-panel .eva-empty { margin-top: 8vh; }
+.eva-panel .eva-composer { padding: 8px 10px; }
+.eva-panel .eva-composer-inner { gap: 6px; }
+@media print {
+	.eva-launcher, .eva-panel { display: none !important; }
+}
+
+/* "Hello EVA" is listening for its name: a small dot on the corner button. */
+.eva-launcher.wake::after { content: ""; position: absolute; top: 4px; inset-inline-end: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--green-500, #16a34a); box-shadow: 0 0 0 2px var(--card-bg, #fff); }
+/* Frappe styles pressed buttons grey, so this needs to be more specific to stay green. */
+.eva-panel .btn.eva-panel-wake.unavailable { opacity: 0.55; }
+.eva-panel .btn.eva-panel-wake.active { color: #fff; background: var(--green-600, #15803d); border-color: var(--green-600, #15803d); }
+
+/* ---------- responsive: tablets, phones, touch ----------
+   Breakpoints follow Bootstrap/Frappe (576 / 768 / 992). Logical properties only, so the same
+   rules work in Arabic. 100dvh is the visible height on mobile (100vh includes the hidden
+   address bar); each rule keeps a 100vh line first for older browsers. */
+
+/* tablets: the panel never runs off a narrow window */
+@media (max-width: 991.98px) {
+	.eva-panel { width: min(460px, calc(100vw - 32px)); height: min(640px, calc(100vh - 158px)); height: min(640px, calc(100dvh - 158px)); }
+}
+
+/* phones (portrait) and any short landscape screen: the panel is a full-screen sheet */
+@media (max-width: 575.98px), (max-height: 500px) and (max-width: 991.98px) {
+	.eva-panel { inset: 0; width: auto; height: 100vh; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; z-index: 1047; }
+	.eva-panel-head { padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-left), env(safe-area-inset-right)) 8px; }
+	.eva-panel .eva-composer { padding-bottom: max(8px, env(safe-area-inset-bottom)); padding-inline: max(10px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+	.eva-panel .eva-empty { margin-top: 4vh; }
+	/* The corner button stays above the sheet, so tapping it again closes the chat. The text box
+	   and its buttons make room for it, so it never covers Send. */
+	.eva-launcher.open { z-index: 1048; }
+	.eva-panel .eva-composer { padding-inline-end: 76px; }
+	/* the page behind the sheet does not scroll along */
+	body:has(.eva-panel.open) { overflow: hidden; }
+}
+
+@media (max-width: 575.98px) {
+	/* four buttons don't fit beside the text box, so it takes its own row above them */
+	.eva-composer-inner { flex-wrap: wrap; }
+	textarea.form-control.eva-input { flex: 1 0 100%; order: -1; }
+	.eva-composer-inner > .eva-send, .eva-composer-inner > .eva-stop { margin-inline-start: auto; }
+	.eva-launcher { inset-inline-end: max(12px, env(safe-area-inset-left), env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); width: 52px; height: 52px; }
+	.eva-panel-head { gap: 4px; }
+	.eva-panel-head .btn { white-space: nowrap; }
+}
+
+@media (max-width: 400px) {
+	/* the logo already says who this is; the buttons need the room */
+	.eva-panel-head b { display: none; }
+}
+
+/* full chat page: the conversation list turns into a row of chips above the chat */
+@media (max-width: 767.98px) {
+	.eva { flex-direction: column; height: calc(100vh - 140px); height: calc(100dvh - 140px); min-height: 320px; }
+	.eva-side { width: auto; flex-direction: row; align-items: center; border-inline-end: 0; border-bottom: 1px solid var(--border-color); }
+	.eva-side-head { flex: none; padding: 8px; padding-inline-end: 4px; }
+	.eva-side-head .btn { width: auto; white-space: nowrap; }
+	.eva-list { display: flex; flex: 1; min-width: 0; gap: 6px; padding: 8px; padding-inline-start: 4px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+	.eva-list::-webkit-scrollbar { display: none; }
+	.eva-conv { flex: none; max-width: 70vw; padding-block: 4px; padding-inline: 12px 4px; border: 1px solid var(--border-color); border-radius: 16px; }
+	/* quota line: not enough room in a single row */
+	.eva-usage { display: none; }
+	.eva-stream { padding: 10px; }
+	.eva-empty { margin-top: 6vh; }
+	.eva-composer { padding: 8px 10px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+	.eva-composer-inner { gap: 6px; }
+	.eva-card-actions { flex-wrap: wrap; }
+	.eva-msg.user .eva-bubble { max-width: 92%; }
+}
+
+/* fingers: no hover, so the delete button is always shown; targets of at least 36-44px;
+   16px text in the box so iOS does not zoom in when it gets focus */
+@media (hover: none) {
+	.eva-conv-del { opacity: 1; }
+}
+
+@media (pointer: coarse) {
+	textarea.form-control.eva-input { font-size: 16px; min-height: 44px; }
+	.eva-composer-inner > .btn, .eva-mic, .eva-voice, .eva-attach { height: 44px; min-width: 44px; }
+	.eva-panel-head .btn { min-width: 36px; min-height: 36px; }
+	.eva-conv { min-height: 40px; }
+	.eva-conv-del { min-width: 32px; min-height: 32px; font-size: 18px; }
+	.eva-card-actions .btn { min-height: 44px; }
+}
+
+/* answer tables scroll sideways inside .eva-tablewrap instead of breaking words mid-way
+   (the bubble's overflow-wrap: anywhere would otherwise squeeze every column) */
+.eva-tablewrap th, .eva-tablewrap td { overflow-wrap: normal; word-break: normal; }
+.eva-tablewrap th { white-space: nowrap; }
+.eva-tablewrap { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+
+/* attachments waiting to be sent, and the ones shown in a sent message */
+.eva-pending-files { display: flex; flex-wrap: wrap; gap: 6px; max-width: 860px; margin: 0 auto 6px; }
+.eva-file { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 2px 8px; border: 1px solid var(--border-color); border-radius: 12px; font-size: 12px; background: var(--subtle-fg, var(--control-bg)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eva-file.uploading { opacity: 0.6; animation: eva-pulse 1.2s ease-in-out infinite; }
+.eva-file-del { border: 0; background: none; padding: 0 2px; font-size: 14px; line-height: 1; color: var(--text-muted); cursor: pointer; }
+.eva-files { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.eva-msg.user .eva-file { background: transparent; }
+
+/* charts drawn from a reply */
+.eva-chart { width: 100%; min-width: 260px; margin: 6px 0; overflow-x: auto; }
+.eva-chart-bad { color: var(--text-muted); font-style: italic; }
+.eva-card td { white-space: pre-wrap; }
+
+/* ---------- spoken conversation ----------
+   What the person is saying shows as their bubble while they speak, and the reply being read
+   aloud is marked, with the sentence being said under the chat. */
+.eva-heard .eva-bubble { opacity: .75; border: 1px dashed var(--border-color); }
+.eva-heard.sending .eva-bubble { opacity: .9; border-style: solid; }
+.eva-heard-note { color: var(--text-muted); font-style: italic; }
+.eva-heard-note:not(:first-child) { margin-inline-start: 6px; }
+.eva-speaking > .eva-bubble { border-inline-start: 3px solid var(--green-500, #28a745); padding-inline-start: 10px; }
+.eva-caption { display: flex; gap: 6px; align-items: flex-start; margin-bottom: 6px; padding: 6px 10px; border-radius: 8px; background: var(--subtle-fg, var(--control-bg)); color: var(--text-color); font-size: 13px; max-height: 4.5em; overflow-y: auto; }
+.eva-caption[hidden] { display: none; }
+.eva-caption-icon { flex: none; color: var(--green-500, #28a745); line-height: 0; padding-top: 2px; }

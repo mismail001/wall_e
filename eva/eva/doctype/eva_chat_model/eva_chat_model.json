@@ -1,0 +1,50 @@
+{
+ "actions": [],
+ "creation": "2026-12-02 12:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": [
+  "label",
+  "provider",
+  "model"
+ ],
+ "fields": [
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Label",
+   "description": "What users see. The model ID when empty."
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Provider",
+   "options": "Anthropic\nOpenAI\nGoogle Gemini\nDeepSeek\nMistral\nxAI Grok\nGroq\nOpenRouter\nOllama (local)\nOther (OpenAI-compatible)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Model",
+   "reqd": 1,
+   "description": "A model ID such as gpt-5-mini, not an API key. Keys go in the API Keys section."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-02 14:00:00",
+ "modified_by": "Administrator",
+ "module": "EVA",
+ "name": "EVA Chat Model",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

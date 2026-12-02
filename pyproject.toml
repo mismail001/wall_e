@@ -1,12 +1,13 @@
 [project]
-name = "wall_e"
-authors = [{ name = "WALL-E contributors" }]
+name = "eva"
+authors = [{ name = "EVA contributors" }]
 description = "AI assistant for Frappe and ERPNext that works with every installed module and custom app"
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
 dependencies = [
     "anthropic>=2.6,<3",
+    "openai>=1.60,<3",
     "jsonschema>=4,<5",
 ]
 

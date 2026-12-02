@@ -1,0 +1,81 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-11-07 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "conversation",
+  "seq",
+  "role",
+  "content_json",
+  "display_text",
+  "turn",
+  "client_request_id",
+  "is_hidden"
+ ],
+ "fields": [
+  {
+   "fieldname": "conversation",
+   "fieldtype": "Data",
+   "label": "Conversation",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "seq",
+   "fieldtype": "Int",
+   "label": "Seq",
+   "reqd": 1
+  },
+  {
+   "fieldname": "role",
+   "fieldtype": "Select",
+   "label": "Role",
+   "options": "user\nassistant",
+   "reqd": 1
+  },
+  {
+   "fieldname": "content_json",
+   "fieldtype": "Code",
+   "ignore_xss_filter": 1,
+   "label": "Content JSON",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "display_text",
+   "fieldtype": "Long Text",
+   "ignore_xss_filter": 1,
+   "label": "Display Text"
+  },
+  {
+   "fieldname": "turn",
+   "fieldtype": "Data",
+   "label": "Turn"
+  },
+  {
+   "fieldname": "client_request_id",
+   "fieldtype": "Data",
+   "label": "Client Request ID"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_hidden",
+   "fieldtype": "Check",
+   "label": "Is Hidden"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-07 00:00:00",
+ "modified_by": "Administrator",
+ "module": "EVA",
+ "name": "EVA Message",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}
