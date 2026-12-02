@@ -1,0 +1,26 @@
+{
+ "content": null,
+ "creation": "2026-11-07 00:00:00",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-11-07 00:00:00",
+ "modified_by": "Administrator",
+ "module": "EVA",
+ "name": "eva",
+ "owner": "Administrator",
+ "page_name": "eva",
+ "roles": [
+  {
+   "role": "EVA User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "EVA"
+}
